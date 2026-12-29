@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block content %}
+<section class="hero"><div><p class="eyebrow">BANKING OVERVIEW</p><h1>Welcome to MiniBank</h1><p>Manage customers, accounts and demo transactions in one place.</p></div><div class="hero-icon">₹</div></section>
+<div class="stats"><div class="stat"><span>Total customers</span><strong>{{ customers }}</strong></div><div class="stat"><span>Total accounts</span><strong>{{ accounts }}</strong></div><div class="stat"><span>Total balance</span><strong>₹{{ "%.2f"|format(balance) }}</strong></div><div class="stat"><span>Transactions</span><strong>{{ txns }}</strong></div></div>
+<section class="panel"><div class="panel-head"><h2>Total balance by customer</h2><a class="link" href="{{ url_for('accounts') }}">View accounts →</a></div>
+{% if customer_totals %}<div class="table-wrap"><table><tr><th>Customer</th><th>Accounts</th><th>Total balance</th></tr>
+{% for ct in customer_totals %}<tr><td>{{ ct.full_name }}</td><td>{{ ct.account_count }}</td><td>₹{{ "%.2f"|format(ct.total_balance) }}</td></tr>{% endfor %}
+<tr><td><strong>Total</strong></td><td><strong>{{ accounts }}</strong></td><td><strong>₹{{ "%.2f"|format(balance) }}</strong></td></tr></table></div>{% else %}<p class="empty">No customers yet.</p>{% endif %}</section>
+<section class="panel"><div class="panel-head"><h2>Recent transactions</h2><a class="link" href="{{ url_for('transactions') }}">View all →</a></div>
+{% if recent %}<div class="table-wrap"><table><tr><th>Customer</th><th>Account</th><th>Type</th><th>Amount</th><th>Date</th></tr>
+{% for t in recent %}<tr><td>{{ t.full_name }}</td><td>{{ t.account_number }}</td><td><span class="pill {{ t.transaction_type|lower }}">{{ t.transaction_type }}</span></td><td>₹{{ "%.2f"|format(t.amount) }}</td><td>{{ t.transaction_date }}</td></tr>{% endfor %}</table></div>{% else %}<p class="empty">No transactions yet. Add a deposit or withdrawal to get started.</p>{% endif %}</section>{% endblock %}
